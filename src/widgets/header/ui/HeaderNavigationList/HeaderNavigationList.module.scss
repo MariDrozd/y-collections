@@ -1,0 +1,47 @@
+.navigation {
+  position: relative;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  @media screen and (max-width: 768px) {
+    position: absolute;
+    left: 50%;
+    top: 120%;
+    z-index: 1;
+    flex-direction: column;
+    min-width: 200px;
+    background-color: var(--color-bg-surface);
+    align-items: stretch;
+    padding: 8px 8px;
+    box-shadow: 0 4px 16px var(--color-shadow);
+
+    &.invisible {
+      display: none;
+    }
+
+  }
+}
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.reverse {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  display: none;
+
+  @media screen and (max-width: 768px) {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    cursor: pointer;
+  }
+}

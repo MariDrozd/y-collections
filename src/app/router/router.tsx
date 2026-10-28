@@ -4,6 +4,7 @@ import { CollectionsPage } from '@/pages/collections';
 import { CollectionPage } from '@/pages/collection';
 import { QuestionPage } from '@/pages/question';
 import { NotFoundPage } from '@/pages/not-found';
+import { ComingSoonPage } from '@/pages/coming-soon';
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: 'questions/:questionId',
         element: <QuestionPage />,
+      },
+      {
+        path: 'coming-soon',
+        element: <ComingSoonPage />,
       },
       {
         path: '*',

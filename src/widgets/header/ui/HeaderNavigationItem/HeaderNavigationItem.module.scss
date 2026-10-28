@@ -1,0 +1,15 @@
+.link {
+  color: inherit;
+  line-height: 1.4;
+  text-decoration: none;
+  display: block;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:hover {
+    color: var(--color-text-accent-purple);
+  }
+
+}
