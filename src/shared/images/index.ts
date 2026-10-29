@@ -1,3 +1,9 @@
 export { default as logo } from './brand/logo.svg';
 export { default as arrowDown } from './icons/arrow_down.svg';
 export { default as menuIcon } from './icons/menu.svg';
+export { default as comnanyName } from './brand/company.svg';
+export { default as figmaIcon } from './icons/figma.svg';
+export { default as telegramIcon } from './icons/tg.svg';
+export { default as youTubeIcon } from './icons/yt.svg';
+export { default as tikTokIcon } from './icons/tt.svg';
+export { default as gitHubIcon } from './icons/gh.svg';

@@ -1,0 +1,126 @@
+.footer {
+  min-height: 237px;
+  width: 100%;
+  background-color: var(--color-bg-inverted);
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px 20px 0 0;
+  padding-inline: clamp(30px, 12.2vw - 63.71px, 112px);
+  font-weight: 400;
+
+  @media screen and (max-width: 768px) {
+    padding-inline: clamp(16px, 3.43vw + 3.65px, 30px);
+  }
+
+  @media screen and (max-width: 360px) {
+    padding-inline: 16px;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+.logo {
+  margin-top: 30px;
+  margin-bottom: 30px;
+
+  @media screen and (max-width: 360px) {
+    margin-top: 24px;
+  }
+}
+
+.slogan {
+  color: var(--color-bg-surface);
+
+  @media screen and (max-width: 360px) {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
+
+.info {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.27;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-text-muted);
+  margin-top: 54px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.27;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @media screen and (max-width: 768px) {
+    margin-top: 35px;
+    margin-bottom: 18px;
+  }
+
+  @media screen and (max-width: 360px) {
+    margin-top: 32px;
+    margin-bottom: 16px;
+  }
+}
+
+.company {
+  min-width: 0;
+  display: flex;
+  justify-content: start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.docs {
+  color: var(--color-text-muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-accent-purple);
+    text-decoration: underline;
+  }
+}
+
+.contacts {
+  margin-left: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  @media screen and (max-width: 668px) {
+    order: 1;
+  }
+
+  @media screen and (max-width: 360px) {
+    margin-left: 0;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+}
+
+.links img {
+  display: inline-block;
+  height: 28px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 8px 4px var(--color-accent-purple);
+    transform: scale(1.03);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media screen and (max-width: 768px) {
+    height: 20px;
+  }
+}

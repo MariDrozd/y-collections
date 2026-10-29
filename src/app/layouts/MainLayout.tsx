@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import styles from './MainLayout.module.scss';
 import { Header } from '@/widgets/header';
+import { Footer } from '@/widgets/footer';
 
 export const MainLayout = () => {
   return (
@@ -9,7 +10,7 @@ export const MainLayout = () => {
       <main className={styles.main}>
         <Outlet />
       </main>
-      <footer>Footer</footer>
+      <Footer />
     </div>
   );
 };
