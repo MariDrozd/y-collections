@@ -7,3 +7,7 @@ export { default as telegramIcon } from './icons/tg.svg';
 export { default as youTubeIcon } from './icons/yt.svg';
 export { default as tikTokIcon } from './icons/tt.svg';
 export { default as gitHubIcon } from './icons/gh.svg';
+export { default as starIcon } from './icons/star.svg';
+export { default as questionMark } from './icons/question.svg';
+export { default as arrowBack } from './icons/arrow-back.svg';
+export { default as arrowNext } from './icons/arrow-next.svg';
