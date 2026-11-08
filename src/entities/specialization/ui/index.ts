@@ -1,0 +1,1 @@
+export { SpecializationsSelect } from './SpecializationSelect';

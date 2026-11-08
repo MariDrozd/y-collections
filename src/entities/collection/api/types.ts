@@ -34,4 +34,6 @@ export type GetCollectionsParams = {
   page?: number;
   limit?: number;
   isFree?: boolean;
+  specializations?: number[];
+  titleOrDescriptionSearch?: string;
 };

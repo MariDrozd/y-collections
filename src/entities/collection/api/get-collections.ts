@@ -6,9 +6,17 @@ export const getCollections = async (
   const url = new URL('https://api.yeatwork.ru/collections/public');
 
   Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined) {
-      url.searchParams.set(key, String(value));
+    if (value === undefined) return;
+
+    if (Array.isArray(value)) {
+      if (value.length > 0) {
+        url.searchParams.set(key, value.join(','));
+      } 
+
+      return;
     }
+
+    url.searchParams.set(key, String(value));
   });
 
   const response = await fetch(url);

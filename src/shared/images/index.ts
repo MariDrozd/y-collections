@@ -1,5 +1,5 @@
 export { default as logo } from './brand/logo.svg';
-export { default as arrowDown } from './icons/arrow_down.svg';
+export { default as arrowDown } from './icons/arrow-down.svg';
 export { default as menuIcon } from './icons/menu.svg';
 export { default as comnanyName } from './brand/company.svg';
 export { default as figmaIcon } from './icons/figma.svg';
@@ -11,3 +11,7 @@ export { default as starIcon } from './icons/star.svg';
 export { default as questionMark } from './icons/question.svg';
 export { default as arrowBack } from './icons/arrow-back.svg';
 export { default as arrowNext } from './icons/arrow-next.svg';
+export { default as searchIcon } from './icons/search.svg';
+export { default as accessStar } from './icons/access-star.svg';
+export { default as filterIcon } from './icons/filter.svg';
+export { default as closeBtn } from './icons/close-button.svg';
