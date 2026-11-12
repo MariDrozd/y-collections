@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import styles from './Pagination.module.scss';
 import { getPaginationItems } from './get-pagination-items';
-import { arrowBack } from '@/shared/images';
-import { arrowNext } from '@/shared/images';
+import ArrowSvg from '@/shared/images/icons/arrow-next.svg?react';
+import { SvgIcon } from '../svg-icon';
 
 type PaginationProps = {
   page: number;
@@ -17,11 +17,11 @@ export const Pagination = ({
 }: PaginationProps) => {
   if (page > totalPages && page > 1) {
     return (
-			<button
-				type="button"
-				onClick={() => onPageChange(1)}
-				className={styles.returnButton}
-			>
+      <button
+        type="button"
+        onClick={() => onPageChange(1)}
+        className={styles.returnButton}
+      >
         На первую страницу
       </button>
     );
@@ -31,12 +31,12 @@ export const Pagination = ({
     return null;
   }
 
-	const pages = getPaginationItems(page, totalPages);
+  const pages = getPaginationItems(page, totalPages);
 
-	const list = pages.map((item, index) => {
-		if (typeof item === 'number') {
-			return (
-				<button
+  const list = pages.map((item, index) => {
+    if (typeof item === 'number') {
+      return (
+        <button
           key={item}
           type="button"
           onClick={() => onPageChange(item)}
@@ -44,34 +44,30 @@ export const Pagination = ({
         >
           {item}
         </button>
-			)
-		} else {
-			return (
-				<span
-					key={`${index}${item}`}
-				>{item}</span>
-			)
-		}
-	})
-	
+      );
+    } else {
+      return <span key={`${index}${item}`}>{item}</span>;
+    }
+  });
+
   return (
     <nav className={styles.pagination} aria-label="Пагинация">
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
-				disabled={page <= 1}
-				className={styles.arrow}
+        disabled={page <= 1}
+        className={styles.arrow}
       >
-        <img src={arrowBack} alt="Назад" />
+        <SvgIcon Svg={ArrowSvg} className={styles.arrowBack} size={20} />
       </button>
       {list}
       <button
         type="button"
         onClick={() => onPageChange(page + 1)}
-				disabled={page >= totalPages}
-				className={styles.arrow}
+        disabled={page >= totalPages}
+        className={styles.arrow}
       >
-        <img src={arrowNext} alt="Вперед" />
+        <SvgIcon Svg={ArrowSvg} size={20} />
       </button>
     </nav>
   );

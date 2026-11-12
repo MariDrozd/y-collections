@@ -21,6 +21,7 @@ export type CollectionListItemDto = {
   questionsCount: number;
   tasksCount: number;
   testQuestionsCount: number;
+  createdBy: { username: string } | null;
 };
 
 export type CollectionsResponse = {

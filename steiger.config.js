@@ -7,7 +7,7 @@ import fsd from '@feature-sliced/steiger-plugin';
 export default defineConfig([
   ...fsd.configs.recommended,
   {
-    files: ['./src/entities/collection/**', './src/entities/specialization/**'],
+    files: ['./src/entities/question/**'],
     rules: {
       'fsd/insignificant-slice': 'off',
     },

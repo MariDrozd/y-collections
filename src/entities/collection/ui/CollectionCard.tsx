@@ -1,31 +1,26 @@
-import { useState } from 'react';
 import type { CollectionListItemDto } from '../api/types';
 import { getQuestionCountText } from '../lib/format-question-count';
 import styles from './CollectionCard.module.scss';
 import { starIcon } from '@/shared/images';
 import { questionMark } from '@/shared/images';
+import { Link } from 'react-router';
+import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
 
 type CollectionCardProps = {
   collection: CollectionListItemDto;
 };
 
 export const CollectionCard = ({ collection }: CollectionCardProps) => {
-	const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const tags = Array.from(new Set(collection.keywords));
 
   return (
     <article className={styles.card}>
       <div className={styles.image}>
-				{collection.imageSrc && collection.imageSrc !== failedImageSrc
-					? (
-						<img
-							src={collection.imageSrc}
-							alt={collection.title}
-							onError={() => setFailedImageSrc(collection.imageSrc)}
-						/>
-        ) : (
-          <div className={styles.name}>{collection.title}</div>
-        )}
+        <ImageWithFallback
+          src={collection.imageSrc}
+          alt={collection.title}
+          title={collection.title}
+        />
       </div>
 
       <div className={styles.content}>
@@ -38,7 +33,14 @@ export const CollectionCard = ({ collection }: CollectionCardProps) => {
             ))}
           </ul>
         )}
-				<h2 className={styles.title}>{collection.title}</h2>
+        <h2 className={styles.title}>
+          <Link
+            to={`/collections/${collection.id}`}
+            className={styles.titleLink}
+          >
+            {collection.title}
+          </Link>
+        </h2>
 
         <div className={styles.about}>
           {collection.isFree ? (
@@ -51,9 +53,12 @@ export const CollectionCard = ({ collection }: CollectionCardProps) => {
               Для участников
             </div>
           )}
-          <div className={styles.count}><span>
-                <img src={questionMark} alt="" />
-              </span>{getQuestionCountText(collection.questionsCount)}</div>
+          <div className={styles.count}>
+            <span>
+              <img src={questionMark} alt="" />
+            </span>
+            {getQuestionCountText(collection.questionsCount)}
+          </div>
         </div>
 
         {collection.specializations.length > 0 && (

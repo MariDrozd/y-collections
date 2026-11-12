@@ -1,0 +1,28 @@
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 1216px;
+  margin-inline: auto;
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
+
+.mainColumn {
+  flex: 1;
+  min-width: 0;
+}
+
+.asideColumn {
+  flex-shrink: 0;
+  width: 32.25%;
+  max-width: 392px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: none;
+  }
+}

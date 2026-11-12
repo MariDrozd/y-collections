@@ -1,1 +1,0 @@
-export { CollectionsFilters } from './CollectionsFilters';

@@ -1,1 +1,0 @@
-export { CollectionsList } from './CollectionsList';

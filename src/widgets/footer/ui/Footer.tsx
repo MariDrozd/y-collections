@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import styles from './Footer.module.scss';
 import {
-  comnanyName,
+  companyName,
   figmaIcon,
   telegramIcon,
   youTubeIcon,
@@ -14,7 +14,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.logo}>
-        <img src={comnanyName} alt="YeaHub" />
+        <img src={companyName} alt="YeaHub" />
       </div>
 
       <div className={styles.description}>

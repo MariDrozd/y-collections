@@ -3,11 +3,12 @@ import { useCollections } from '@/entities/collection';
 import styles from './CollectionsPage.module.scss';
 import { Pagination } from '@/shared/ui/pagination';
 import { useCallback, useMemo, useState } from 'react';
-import { CollectionsFilters } from '../CollectionsFilters';
-import { CollectionsList } from '../CollectionsList';
+import { CollectionsFilters } from './collections-filters/CollectionsFilters';
+import { CollectionsList } from './collections-list/CollectionsList';
 import clsx from 'clsx';
-import { filterIcon } from '@/shared/images';
-import { closeBtn } from '@/shared/images';
+import { CloseButton } from '@/shared/ui/close-button';
+import { VerticalColumns } from '@/shared/ui/vertival-columns';
+import { OpenPanelButton } from '@/shared/ui/open-panel-button';
 
 export const CollectionsPage = () => {
   const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
@@ -126,18 +127,15 @@ export const CollectionsPage = () => {
     : 0;
 
   return (
-    <div className={styles.page}>
+    <VerticalColumns>
       <div className={styles.collections}>
         <div className={styles.titleWrap}>
           <h1 className={styles.title}>Коллекции</h1>
-          <button
-            type="button"
+          <OpenPanelButton
             onClick={() => setIsFiltersOpen(true)}
             className={styles.filterToggle}
-            aria-label="Открыть фильтры"
-          >
-            <img src={filterIcon} alt="" className={styles.filterIcon} />
-          </button>
+            label="Открыть фильтры"
+          />
         </div>
 
         <CollectionsList
@@ -157,20 +155,18 @@ export const CollectionsPage = () => {
           </div>
         )}
       </div>
+
       <aside
         className={clsx(
           styles.filtersPanel,
           isFiltersOpen && styles.filtersOpen,
         )}
       >
-        <button
-          type="button"
+        <CloseButton
           className={styles.filterClose}
-          aria-label="Закрыть фильтры"
+          label="Закрыть фильтры"
           onClick={() => setIsFiltersOpen(false)}
-        >
-          <img src={closeBtn} alt="" />
-        </button>
+        />
         <CollectionsFilters
           selectedIds={selectedIds}
           onSpecializationsChange={handleSpecializationsChange}
@@ -180,6 +176,6 @@ export const CollectionsPage = () => {
           onSearchChange={handleSearchChange}
         />
       </aside>
-    </div>
+    </VerticalColumns>
   );
 };

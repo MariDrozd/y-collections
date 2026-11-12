@@ -18,7 +18,7 @@
   flex-shrink: 0;
   border: 1px solid var(--color-text-accent-purple);
   border-radius: 50%;
-	cursor: pointer;
+  cursor: pointer;
 
   &:disabled {
     cursor: not-allowed;
@@ -26,10 +26,8 @@
   }
 }
 
-.arrow img {
-  display: block;
-  width: 20px;
-  height: 20px;
+.arrowBack {
+  transform: scaleX(-1);
 }
 
 .page {
@@ -37,8 +35,8 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: var(--color-text-pagination);
-	cursor: pointer;
+  color: var(--color-text-dark-muted);
+  cursor: pointer;
 }
 
 .current {
@@ -56,7 +54,10 @@
   border-radius: 8px;
   color: var(--color-text-accent-purple);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.3s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s ease;
 
   &:hover {
     background-color: var(--color-accent-purple);

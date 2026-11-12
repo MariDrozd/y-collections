@@ -11,7 +11,7 @@ export const getCollections = async (
     if (Array.isArray(value)) {
       if (value.length > 0) {
         url.searchParams.set(key, value.join(','));
-      } 
+      }
 
       return;
     }
@@ -22,7 +22,7 @@ export const getCollections = async (
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error('Error while fetching collections');
+    throw new Error(`Error while fetching collections (${response.status})`);
   }
 
   const data = await response.json();

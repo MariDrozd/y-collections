@@ -1,0 +1,1 @@
+export { VerticalColumns } from './VerticalColumns';

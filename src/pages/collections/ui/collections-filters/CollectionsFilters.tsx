@@ -4,7 +4,7 @@ import {
 } from '@/entities/specialization';
 import { memo } from 'react';
 import styles from './CollectionsFilters.module.scss';
-import { CollectionsSearch } from '../CollectionsSearch';
+import { CollectionsSearch } from '../collections-search/CollectionsSearch';
 import clsx from 'clsx';
 import { accessStar } from '@/shared/images';
 
