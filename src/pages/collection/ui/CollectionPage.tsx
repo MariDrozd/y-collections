@@ -8,11 +8,8 @@ import { useState } from 'react';
 import { CollectionInfo } from './collection-info/CollectionInfo';
 import { Pagination } from '@/shared/ui/pagination';
 import { VerticalColumns } from '@/shared/ui/vertival-columns';
-import { PromoPanel } from './promo-panel/PromoPanel';
-import avatar from '@/shared/images/foto/foto.jpg';
-import telegramIcon from '@/shared/images/icons/tg.svg?react';
-import ytIcon from '@/shared/images/icons/yt.svg?react';
-import profileIcon from '@/shared/images/icons/profile.svg?react';
+
+import { PromoPanel } from '@/widgets/promo-panel';
 
 export const CollectionPage = () => {
   const { collectionId } = useParams();
@@ -38,6 +35,14 @@ export const CollectionPage = () => {
   const totalQuestionsPages = questionsResponse
     ? Math.ceil(questionsResponse.total / questionsResponse.limit)
     : 0;
+  
+  const questionSearch = new URLSearchParams({
+    collectionId: String(id)
+  });
+
+  if (specializationId !== undefined) {
+    questionSearch.set('specializationId', String(specializationId))
+  }
 
   if (!isValidId) {
     return <p>Некорректный номер коллекции.</p>;
@@ -70,7 +75,11 @@ export const CollectionPage = () => {
           {questionsQuery.data && (
             <ul className={styles.questionsList}>
               {questionsQuery.data.data.map((question) => (
-                <CollectionQuestionItem key={question.id} question={question} />
+                <CollectionQuestionItem
+                  key={question.id}
+                  question={question}
+                  questionUrl={`/questions/${question.id}?${questionSearch.toString()}`}
+                />
               ))}
             </ul>
           )}
@@ -93,30 +102,7 @@ export const CollectionPage = () => {
           isOpen={isInfoOpen}
           onClose={() => setIsInfoOpen(false)}
         />
-        <PromoPanel
-          name="Руслан Кунец"
-          role="Python Guru"
-          avatarSrc={avatar}
-          links={[
-            {
-              label: 'Telegram',
-              href: '#',
-              icon: telegramIcon,
-              iconClassName: styles.purplePath,
-            },
-            {
-              label: 'YouTube',
-              href: '#',
-              icon: ytIcon,
-              iconClassName: styles.purplePath,
-            },
-            {
-              label: 'Profile',
-              href: '#',
-              icon: profileIcon,
-            },
-          ]}
-        />
+        <PromoPanel />
       </div>
     </VerticalColumns>
   );

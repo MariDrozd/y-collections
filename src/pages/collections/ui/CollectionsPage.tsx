@@ -9,6 +9,8 @@ import clsx from 'clsx';
 import { CloseButton } from '@/shared/ui/close-button';
 import { VerticalColumns } from '@/shared/ui/vertival-columns';
 import { OpenPanelButton } from '@/shared/ui/open-panel-button';
+import { SvgIcon } from '@/shared/ui/svg-icon';
+import filterIcon from '@/shared/images/icons/filter.svg?react';
 
 export const CollectionsPage = () => {
   const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
@@ -135,6 +137,7 @@ export const CollectionsPage = () => {
             onClick={() => setIsFiltersOpen(true)}
             className={styles.filterToggle}
             label="Открыть фильтры"
+            icon={<SvgIcon Svg={filterIcon} className={styles.filterIcon} />}
           />
         </div>
 

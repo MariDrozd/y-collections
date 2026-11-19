@@ -1,0 +1,96 @@
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+
+  @media (max-width: 480px) {
+    gap: 16px;
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    margin-top: 20px;
+  }
+}
+
+.answerCard {
+  padding: 24px;
+  border-radius: 24px;
+  background-color: var(--color-bg-surface);
+  box-shadow: 0 4px 10px var(--color-main-shadow);
+  color: var(--color-text-access);
+  line-height: 1.3;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 20px 10px;
+    border-radius: 12px;
+  }
+}
+
+.answerTitle {
+  margin: 0 0 20px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.diplomaIcon {
+  display: block;
+  width: 30px;
+  height: 30px;
+
+  @media (max-width: 480px) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.diplomaFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 36px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 8px;
+
+  @media (max-width: 480px) {
+    width: 36px;
+  }
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  color: var(--color-accent-purple);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.backLabel {
+  padding: 4px;
+}
+
+.backArrow {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+
+  path {
+    stroke: var(--color-accent-purple);
+  }
+}

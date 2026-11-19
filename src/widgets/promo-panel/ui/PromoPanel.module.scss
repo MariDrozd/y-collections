@@ -67,9 +67,11 @@
     color: var(--color-accent-purple);
 
     &:hover {
-    transform: scale(1.05);
+      transform: scale(1.05);
+    }
   }
-  }
-  
 }
 
+.purplePath path {
+  fill: var(--color-accent-purple);
+}

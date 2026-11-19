@@ -1,6 +1,6 @@
-import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
-import { OpenPanelButton } from '@/shared/ui/open-panel-button';
-import styles from './CollectionHeader.module.scss';
+import { SvgIcon } from '@/shared/ui/svg-icon';
+import filterIcon from '@/shared/images/icons/filter.svg?react';
+import { IntroWrapper } from '@/shared/ui/intro-wrapper';
 
 type CollectionHeaderProps = {
   title: string;
@@ -16,27 +16,13 @@ export const CollectionHeader = ({
   onOpenInfo,
 }: CollectionHeaderProps) => {
   return (
-    <div className={styles.collectionHeader}>
-      <div className={styles.collectionImage}>
-        <ImageWithFallback
-          src={imageSrc}
-          alt={title}
-          title={title}
-          className={styles.cover}
-        />
-      </div>
-
-      <div className={styles.collectionIntro}>
-        <div className={styles.titleRow}>
-          <h1 className={styles.collectionTitle}>{title}</h1>
-          <OpenPanelButton
-            className={styles.infoToggle}
-            label="Открыть сведения о коллекции"
-            onClick={onOpenInfo}
-          />
-        </div>
-        <div className={styles.collectionDescription}>{description}</div>
-      </div>
-    </div>
+    <IntroWrapper
+      title={title}
+      description={description}
+      imageSrc={imageSrc}
+      onActionClick={onOpenInfo}
+      icon={<SvgIcon Svg={filterIcon} size={36} />}
+      btnLabel="Открыть сведения о коллекции"
+    />
   );
 };

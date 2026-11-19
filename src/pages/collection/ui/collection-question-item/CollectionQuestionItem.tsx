@@ -1,4 +1,4 @@
-import { ShortAnswer, type QuestionDto } from '@/entities/question';
+import { SafeAnswer, type QuestionDto } from '@/entities/question';
 import { Link } from 'react-router';
 import styles from './CollectionQuestionItem.module.scss';
 import { dotIcon, accordionIcon } from '@/shared/images';
@@ -9,14 +9,15 @@ import { SvgIcon } from '@/shared/ui/svg-icon';
 
 type CollectionQuestionItemProps = {
   question: QuestionDto;
+  questionUrl: string;
 };
 
 export const CollectionQuestionItem = ({
   question,
+  questionUrl
 }: CollectionQuestionItemProps) => {
   const [isActionsOpen, setIsActionsOpen] = useState<boolean>(false);
   const [isQuestionOpen, setIsQuestionOpen] = useState<boolean>(false);
-  const questionUrl = `/questions/${question.id}`;
 
   return (
     <>
@@ -83,7 +84,7 @@ export const CollectionQuestionItem = ({
             )}
 
             <div className={styles.answer}>
-              <ShortAnswer html={question.shortAnswer} />
+              <SafeAnswer html={question.shortAnswer} />
             </div>
 
             <Link className={styles.mobileMoreLink} to={questionUrl}>

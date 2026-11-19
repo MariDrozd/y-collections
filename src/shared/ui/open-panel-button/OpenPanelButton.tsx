@@ -1,15 +1,18 @@
-import { filterIcon } from '@/shared/images';
+import type { ReactNode } from 'react';
+
 
 type OpenPanelButtonProps = {
-  label?: string;
+  label: string;
   onClick: () => void;
   className?: string;
+  icon: ReactNode;
 };
 
 export const OpenPanelButton = ({
   label,
   onClick,
   className,
+  icon
 }: OpenPanelButtonProps) => (
   <button
     type="button"
@@ -17,6 +20,6 @@ export const OpenPanelButton = ({
     aria-label={label}
     onClick={onClick}
   >
-    <img src={filterIcon} alt="" width={36} height={36} />
+    {icon}
   </button>
 );

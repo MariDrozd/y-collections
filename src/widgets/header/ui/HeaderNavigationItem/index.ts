@@ -1,1 +1,0 @@
-export { HeaderNavigationItem } from './HeaderNavigationItem';

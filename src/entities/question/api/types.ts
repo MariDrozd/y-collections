@@ -1,11 +1,26 @@
 export type QuestionDto = {
   id: number;
   title: string;
+  description: string;
   rate: number;
   complexity: number;
   shortAnswer: string;
   longAnswer: string;
-  imageSrc: string;
+  imageSrc: string | null;
+  keywords: string[];
+  createdBy: QuestionAuthor;
+  questionSkills: QuestionSkill[];
+};
+
+type QuestionAuthor = {
+  id: string;
+  username: string;
+};
+
+type QuestionSkill = {
+  id: number;
+  title: string;
+  imageSrc: string | null;
 };
 
 export type CollectionQuestionsResponse = {
@@ -20,3 +35,8 @@ export type CollectionQuestionsParams = {
   specializationId?: number;
   page?: number;
 };
+
+export type CollectionQuestionIdsParams = Pick<
+  CollectionQuestionsParams,
+  'collectionId' | 'specializationId'
+>;

@@ -1,0 +1,160 @@
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-access);
+
+  @media (max-width: 768px) {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    z-index: 10;
+    width: 360px;
+    max-width: 100%;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    border-radius: 0;
+    box-shadow: 0 4px 10px var(--color-main-shadow);
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 20px 10px;
+  }
+}
+
+.infoOpen {
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+.closeButton {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media (max-width: 480px) {
+    gap: 16px;
+  }
+}
+
+.label {
+  margin: 0;
+  color: var(--color-text-dark-muted);
+  opacity: 0.66;
+  line-height: 1.2;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.statValue {
+  padding: 2px 4px;
+  border-radius: 4px;
+  background-color: var(--color-accent-purple);
+  color: var(--color-bg-surface);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 312px;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-accent-purple);
+  border-radius: 12px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.skillImage {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.bottomContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: var(--color-text-link);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.authorName {
+  color: var(--color-text-link);
+}

@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import styles from './Header.module.scss';
 import { logo } from '@/shared/images';
-import { HeaderNavigationList } from '../HeaderNavigationList';
-import { HeaderAuthActions } from '../HeaderAuthActions';
+import { HeaderNavigationList } from './header-navigation-list/HeaderNavigationList';
+import { HeaderAuthActions } from './header-auth-actions/HeaderAuthActions';
 
 export const Header = () => {
   return (

@@ -1,0 +1,98 @@
+.answerCard {
+  position: relative;
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: var(--color-bg-surface);
+  box-shadow: 0 4px 10px var(--color-main-shadow);
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 20px 10px;
+    border-radius: 12px;
+  }
+}
+
+.answerTitle {
+  margin: 0 0 20px;
+  color: var(--color-text-access);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.longAnswerContent {
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.longAnswerExpanded {
+  max-height: none;
+  overflow: visible;
+}
+
+.answerText {
+  display: flex;
+  color: var(--color-text-access);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.expandArea {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 80px;
+  padding-bottom: 20px;
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) -25.71%,
+    var(--color-bg-surface) 40.02%
+  );
+
+  @media (max-width: 480px) {
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+.expandAreaExpanded {
+  position: static;
+  height: auto;
+  margin-top: 20px;
+  padding-bottom: 0;
+  background: none;
+}
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-access);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  cursor: pointer;
+}
+
+.expandArrow {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transform: rotate(180deg);
+
+  path {
+    stroke: var(--color-accent-purple);
+  }
+}
+
+.expandArrowExpanded {
+  transform: rotate(0deg);
+}
