@@ -7,7 +7,7 @@ import { CollectionHeader } from './collection-header/CollectionHeader';
 import { useState } from 'react';
 import { CollectionInfo } from './collection-info/CollectionInfo';
 import { Pagination } from '@/shared/ui/pagination';
-import { VerticalColumns } from '@/shared/ui/vertival-columns';
+import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
 
 import { PromoPanel } from '@/widgets/promo-panel';
 
@@ -35,13 +35,13 @@ export const CollectionPage = () => {
   const totalQuestionsPages = questionsResponse
     ? Math.ceil(questionsResponse.total / questionsResponse.limit)
     : 0;
-  
+
   const questionSearch = new URLSearchParams({
-    collectionId: String(id)
+    collectionId: String(id),
   });
 
   if (specializationId !== undefined) {
-    questionSearch.set('specializationId', String(specializationId))
+    questionSearch.set('specializationId', String(specializationId));
   }
 
   if (!isValidId) {

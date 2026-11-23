@@ -86,7 +86,6 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  transform: rotate(180deg);
 
   path {
     stroke: var(--color-accent-purple);
@@ -94,5 +93,5 @@
 }
 
 .expandArrowExpanded {
-  transform: rotate(0deg);
+  transform: rotate(180deg);
 }

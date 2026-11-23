@@ -1,8 +1,8 @@
 import type { CollectionListItemDto } from '../api/types';
 import { getQuestionCountText } from '../lib/format-question-count';
 import styles from './CollectionCard.module.scss';
-import { starIcon } from '@/shared/images';
-import { questionMark } from '@/shared/images';
+import { StarIcon, QuestionIcon } from '@/shared/ui/icons';
+import { SvgIcon } from '@/shared/ui/svg-icon';
 import { Link } from 'react-router';
 import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
 
@@ -20,6 +20,7 @@ export const CollectionCard = ({ collection }: CollectionCardProps) => {
           src={collection.imageSrc}
           alt={collection.title}
           title={collection.title}
+          className={styles.cover}
         />
       </div>
 
@@ -44,18 +45,22 @@ export const CollectionCard = ({ collection }: CollectionCardProps) => {
 
         <div className={styles.about}>
           {collection.isFree ? (
-            <div className={styles.all}>Для всех</div>
+            <div>Для всех</div>
           ) : (
             <div className={styles.participant}>
               <span>
-                <img src={starIcon} alt="" />
+                <SvgIcon
+                  Svg={StarIcon}
+                  size={20}
+                  className={styles.purpleStar}
+                />
               </span>
               Для участников
             </div>
           )}
           <div className={styles.count}>
             <span>
-              <img src={questionMark} alt="" />
+              <SvgIcon Svg={QuestionIcon} size={20} />
             </span>
             {getQuestionCountText(collection.questionsCount)}
           </div>

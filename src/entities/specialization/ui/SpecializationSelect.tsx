@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import type { SpecializationDto } from '../api';
+import type { SpecializationDto } from '../api/types';
 import styles from './SpecializationSelect.module.scss';
 import clsx from 'clsx';
 

@@ -8,7 +8,7 @@ export type QuestionDto = {
   longAnswer: string;
   imageSrc: string | null;
   keywords: string[];
-  createdBy: QuestionAuthor;
+  createdBy: QuestionAuthor | null;
   questionSkills: QuestionSkill[];
 };
 

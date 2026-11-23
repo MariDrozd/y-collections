@@ -1,8 +1,9 @@
 import { SafeAnswer, type QuestionDto } from '@/entities/question';
 import { Link } from 'react-router';
 import styles from './CollectionQuestionItem.module.scss';
-import { dotIcon, accordionIcon } from '@/shared/images';
-import detailsIcon from '@/shared/images/icons/more.svg?react'
+import { DotIcon } from '@/shared/ui/icons';
+import { ArrowDownIcon } from '@/shared/ui/icons';
+import { DetailsIcon } from '@/shared/ui/icons';
 import { useState } from 'react';
 import clsx from 'clsx';
 import { SvgIcon } from '@/shared/ui/svg-icon';
@@ -14,7 +15,7 @@ type CollectionQuestionItemProps = {
 
 export const CollectionQuestionItem = ({
   question,
-  questionUrl
+  questionUrl,
 }: CollectionQuestionItemProps) => {
   const [isActionsOpen, setIsActionsOpen] = useState<boolean>(false);
   const [isQuestionOpen, setIsQuestionOpen] = useState<boolean>(false);
@@ -23,8 +24,7 @@ export const CollectionQuestionItem = ({
     <>
       <li>
         <details
-					className={styles.question}
-					open={isQuestionOpen}
+          open={isQuestionOpen}
           onToggle={(event) => setIsQuestionOpen(event.currentTarget.open)}
         >
           <summary
@@ -33,11 +33,10 @@ export const CollectionQuestionItem = ({
               isQuestionOpen && styles.summaryOpen,
             )}
           >
-            <img src={dotIcon} alt="" className={styles.dot} />
+            <SvgIcon Svg={DotIcon} className={styles.dot} />
             <span>{question.title}</span>
-            <img
-              src={accordionIcon}
-              alt=""
+            <SvgIcon
+              Svg={ArrowDownIcon}
               className={clsx(
                 styles.accordeon,
                 isQuestionOpen && styles.accordeonOpen,
@@ -64,7 +63,7 @@ export const CollectionQuestionItem = ({
                   aria-label="Действия с вопросом"
                   onClick={() => setIsActionsOpen((open) => !open)}
                 >
-                  <SvgIcon Svg={detailsIcon} />
+                  <SvgIcon Svg={DetailsIcon} />
                 </button>
 
                 {isActionsOpen && (

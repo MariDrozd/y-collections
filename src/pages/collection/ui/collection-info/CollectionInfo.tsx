@@ -4,7 +4,7 @@ import {ImageWithFallback} from '@/shared/ui/image-with-fallback'
 import styles from './CollectionInfo.module.scss';
 import type { CollectionListItemDto } from '@/entities/collection';
 import { SpecializationsSelect } from '@/entities/specialization';
-import telegramIcon from '@/shared/images/icons/tg.svg?react';
+import {TelegramIcon} from '@/shared/ui/icons';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 
 type CollectionInfoProps = {
@@ -99,7 +99,7 @@ export const CollectionInfo = ({
         )}
 
         <div className={styles.promo}>
-          <SvgIcon Svg={telegramIcon}  className={styles.tgIcon}/>
+          <SvgIcon Svg={TelegramIcon}  className={styles.tgIcon}/>
           <p>
             Подпишись на наш канал в <a href='#'>Telegram</a>
           </p>

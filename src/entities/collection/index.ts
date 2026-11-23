@@ -1,4 +1,7 @@
-export { useCollections } from './api';
-export { CollectionCard } from './ui';
-export { type CollectionsResponse, type CollectionListItemDto } from './api';
-export { useCollectionById } from './api';
+export { useCollections } from './api/use-collections';
+export { CollectionCard } from './ui/CollectionCard';
+export {
+  type CollectionsResponse,
+  type CollectionListItemDto,
+} from './api/types';
+export { useCollectionById } from './api/use-collection-by-id';

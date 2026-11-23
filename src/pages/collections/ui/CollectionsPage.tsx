@@ -7,10 +7,10 @@ import { CollectionsFilters } from './collections-filters/CollectionsFilters';
 import { CollectionsList } from './collections-list/CollectionsList';
 import clsx from 'clsx';
 import { CloseButton } from '@/shared/ui/close-button';
-import { VerticalColumns } from '@/shared/ui/vertival-columns';
+import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
 import { OpenPanelButton } from '@/shared/ui/open-panel-button';
 import { SvgIcon } from '@/shared/ui/svg-icon';
-import filterIcon from '@/shared/images/icons/filter.svg?react';
+import { FilterIcon } from '@/shared/ui/icons';
 
 export const CollectionsPage = () => {
   const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
@@ -137,7 +137,7 @@ export const CollectionsPage = () => {
             onClick={() => setIsFiltersOpen(true)}
             className={styles.filterToggle}
             label="Открыть фильтры"
-            icon={<SvgIcon Svg={filterIcon} className={styles.filterIcon} />}
+            icon={<SvgIcon Svg={FilterIcon} className={styles.filterIcon} />}
           />
         </div>
 

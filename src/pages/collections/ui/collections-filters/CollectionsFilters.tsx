@@ -6,7 +6,8 @@ import { memo } from 'react';
 import styles from './CollectionsFilters.module.scss';
 import { CollectionsSearch } from '../collections-search/CollectionsSearch';
 import clsx from 'clsx';
-import { accessStar } from '@/shared/images';
+import {StarIcon} from '@/shared/ui/icons';
+import { SvgIcon } from '@/shared/ui/svg-icon';
 
 type CollectionsFiltersProps = {
   selectedIds: number[];
@@ -56,16 +57,26 @@ export const CollectionsFilters = memo(
               onClick={() =>
                 onAccessChange(isFree === false ? undefined : false)
               }
-              className={clsx(styles.access, isFree === false && styles.selected)}
+              className={clsx(
+                styles.access,
+                isFree === false && styles.selected,
+              )}
             >
-              <img src={accessStar} alt="" />
+              <SvgIcon
+                Svg={StarIcon}
+                size={30}
+                className={styles.accessIcon}
+              />
               Для участников
             </button>
 
             <button
               type="button"
               onClick={() => onAccessChange(isFree === true ? undefined : true)}
-              className={clsx(styles.access, isFree === true && styles.selected)}
+              className={clsx(
+                styles.access,
+                isFree === true && styles.selected,
+              )}
             >
               Для всех
             </button>

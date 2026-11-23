@@ -2,10 +2,10 @@ import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
 import styles from './PromoPanel.module.scss';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import type { ComponentType, SVGProps } from 'react';
-import avatar from '@/shared/images/foto/foto.jpg';
-import telegramIcon from '@/shared/images/icons/tg.svg?react';
-import ytIcon from '@/shared/images/icons/yt.svg?react';
-import profileIcon from '@/shared/images/icons/profile.svg?react';
+import avatar from './foto.jpg';
+import { TelegramIcon } from '@/shared/ui/icons';
+import {YoutubeIcon} from '@/shared/ui/icons';
+import {ProfileIcon} from '@/shared/ui/icons';
 
 const name: string = 'Руслан Кунец';
 
@@ -20,19 +20,19 @@ const links: ProfileLink[] = [
   {
     label: 'Telegram',
     href: '#',
-    icon: telegramIcon,
+    icon: TelegramIcon,
     iconClassName: styles.purplePath,
   },
   {
     label: 'YouTube',
     href: '#',
-    icon: ytIcon,
+    icon: YoutubeIcon,
     iconClassName: styles.purplePath,
   },
   {
     label: 'Профиль',
     href: '#',
-    icon: profileIcon,
+    icon: ProfileIcon,
   },
 ];
 

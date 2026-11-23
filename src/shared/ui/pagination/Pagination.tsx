@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import styles from './Pagination.module.scss';
 import { getPaginationItems } from './get-pagination-items';
-import ArrowSvg from '@/shared/images/icons/arrow-next.svg?react';
+import {ArrowNextIcon} from '@/shared/ui/icons';
 import { SvgIcon } from '../svg-icon';
 
 type PaginationProps = {
@@ -58,7 +58,7 @@ export const Pagination = ({
         disabled={page <= 1}
         className={styles.arrow}
       >
-        <SvgIcon Svg={ArrowSvg} className={styles.arrowBack} size={20} />
+        <SvgIcon Svg={ArrowNextIcon} className={styles.arrowBack} size={20} />
       </button>
       {list}
       <button
@@ -67,7 +67,7 @@ export const Pagination = ({
         disabled={page >= totalPages}
         className={styles.arrow}
       >
-        <SvgIcon Svg={ArrowSvg} size={20} />
+        <SvgIcon Svg={ArrowNextIcon} size={20} />
       </button>
     </nav>
   );

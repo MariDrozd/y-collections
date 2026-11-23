@@ -1,0 +1,17 @@
+export { default as ArrowDownIcon } from './arrow-down.svg?react';
+export { default as MenuIcon } from './menu.svg?react';
+export { default as FigmaIcon } from './figma.svg?react';
+export { default as TelegramIcon } from './tg.svg?react';
+export { default as YoutubeIcon } from './yt.svg?react';
+export { default as TiktokIcon } from './tt.svg?react';
+export { default as GithubIcon } from './gh.svg?react';
+export { default as StarIcon } from './star.svg?react';
+export { default as QuestionIcon } from './question.svg?react';
+export { default as ArrowNextIcon } from './arrow-next.svg?react';
+export { default as SearchIcon } from './search.svg?react';
+export { default as FilterIcon } from './filter.svg?react';
+export { default as DotIcon } from './ellipse.svg?react';
+export { default as ProfileIcon } from './profile.svg?react';
+export { default as DetailsIcon } from './more.svg?react';
+export { default as CloseIcon } from './close-button.svg?react';
+export { default as DiplomaIcon } from './diploma.svg?react';

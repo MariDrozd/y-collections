@@ -2,8 +2,9 @@ import { navigationItems } from '../../config/navigation';
 import { HeaderNavigationItem } from '../header-navigation-item/HeaderNavigationItem';
 import styles from './HeaderNavigationList.module.scss';
 import clsx from 'clsx';
-import { arrowDown } from '@/shared/images';
+import {ArrowDownIcon} from '@/shared/ui/icons';
 import { useDisclosure } from '@/shared/lib/use-disclosure';
+import { SvgIcon } from '@/shared/ui/svg-icon';
 
 export const HeaderNavigationList = () => {
   const { isOpen, toggle, close, containerRef } = useDisclosure();
@@ -12,9 +13,8 @@ export const HeaderNavigationList = () => {
     <nav ref={containerRef} className={styles.navigation}>
       <button type="button" className={styles.dropdown} onClick={toggle}>
         Подготовка
-        <img
-          src={arrowDown}
-          alt=""
+        <SvgIcon
+          Svg={ArrowDownIcon}
           className={clsx(styles.arrow, isOpen && styles.reverse)}
         />
       </button>

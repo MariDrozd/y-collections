@@ -1,16 +1,15 @@
 import { SafeAnswer, useQuestion } from '@/entities/question';
 import { IntroWrapper } from '@/shared/ui/intro-wrapper';
-import { VerticalColumns } from '@/shared/ui/vertival-columns';
+import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import diplomaIcon from '@/shared/images/icons/diploma.svg?react';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import styles from './QuestionPage.module.scss';
 import { PromoPanel } from '@/widgets/promo-panel';
 import { QuestionNavigation } from './question-navigation/QuestionNavigation';
 import { LongAnswer } from './long-answer/LongAnswer';
 import { QuestionInfo } from './question-info/QuestionInfo';
-import ArrowIcon from '@/shared/images/icons/accordeon.svg?react';
+import { ArrowDownIcon, DiplomaIcon } from '@/shared/ui/icons';
 
 export const QuestionPage = () => {
   const { questionId } = useParams();
@@ -47,7 +46,7 @@ export const QuestionPage = () => {
           onClick={() => navigate(-1)}
           className={styles.backButton}
         >
-          <SvgIcon Svg={ArrowIcon} className={styles.backArrow} />
+          <SvgIcon Svg={ArrowDownIcon} className={styles.backArrow} />
           <span className={styles.backLabel}>Назад</span>
         </button>
         <IntroWrapper
@@ -57,8 +56,8 @@ export const QuestionPage = () => {
           onActionClick={handleOpenInfo}
           icon={
             <span className={styles.diplomaFrame}>
-            <SvgIcon Svg={diplomaIcon} className={styles.diplomaIcon} />
-              </span>
+              <SvgIcon Svg={DiplomaIcon} className={styles.diplomaIcon} />
+            </span>
           }
           btnLabel="Открыть информацию о вопросе"
         />

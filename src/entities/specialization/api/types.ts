@@ -1,18 +1,11 @@
 export type SpecializationDto = {
   id: number;
-	title: string;
+  title: string;
 };
 
 export type SpecializationsResponse = {
-	data: SpecializationDto[];
-	page: number;
-	limit: number;
-	total: number;
-};
-
-export type SpecializationsParams = {
-  page?: number;
-  limit?: number;
-	authorId?: string;
-	title?: string;
+  data: SpecializationDto[];
+  page: number;
+  limit: number;
+  total: number;
 };

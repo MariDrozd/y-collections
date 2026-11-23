@@ -1,5 +1,5 @@
-import clsx  from 'clsx';
-import  closeBtn  from '@/shared/images/icons/close-button.svg?react';
+import clsx from 'clsx';
+import { CloseIcon } from '@/shared/ui/icons';
 import styles from './CloseButton.module.scss';
 import { SvgIcon } from '../svg-icon';
 
@@ -10,12 +10,10 @@ type CloseButtonProps = {
 };
 
 export const CloseButton = ({
-  label,
+  label = 'Закрыть',
   className,
   onClick,
 }: CloseButtonProps) => {
-
-
   return (
     <button
       type="button"
@@ -23,7 +21,7 @@ export const CloseButton = ({
       aria-label={label}
       onClick={onClick}
     >
-      <SvgIcon Svg={closeBtn}  size={20}/>
+      <SvgIcon Svg={CloseIcon} size={20} className={styles.icon} />
     </button>
   );
 };

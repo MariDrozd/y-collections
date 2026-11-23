@@ -49,11 +49,10 @@
   }
 }
 
-.access img {
+.accessIcon {
   display: block;
-  width: 30px;
-  height: 30px;
   flex-shrink: 0;
+  color: var(--color-text-access);
 }
 
 .selected {

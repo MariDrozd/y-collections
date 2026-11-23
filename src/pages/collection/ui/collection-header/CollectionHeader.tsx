@@ -1,5 +1,5 @@
 import { SvgIcon } from '@/shared/ui/svg-icon';
-import filterIcon from '@/shared/images/icons/filter.svg?react';
+import {FilterIcon} from '@/shared/ui/icons';
 import { IntroWrapper } from '@/shared/ui/intro-wrapper';
 
 type CollectionHeaderProps = {
@@ -21,7 +21,7 @@ export const CollectionHeader = ({
       description={description}
       imageSrc={imageSrc}
       onActionClick={onOpenInfo}
-      icon={<SvgIcon Svg={filterIcon} size={36} />}
+      icon={<SvgIcon Svg={FilterIcon} size={36} />}
       btnLabel="Открыть сведения о коллекции"
     />
   );

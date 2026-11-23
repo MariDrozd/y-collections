@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import styles from './LongAnswer.module.scss';
 import clsx from 'clsx';
 import { SafeAnswer } from '@/entities/question';
-import ArrowIcon from '@/shared/images/icons/accordeon.svg?react';
+import {ArrowDownIcon} from '@/shared/ui/icons';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 
 type LongAnswerProps = {
@@ -53,7 +53,7 @@ export const LongAnswer = ({ html }: LongAnswerProps) => {
           >
             <span>{isLongAnswerExpanded ? 'Свернуть' : 'Развернуть'}</span>
             <SvgIcon
-              Svg={ArrowIcon}
+              Svg={ArrowDownIcon}
               className={clsx(
                 styles.expandArrow,
                 isLongAnswerExpanded && styles.expandArrowExpanded,

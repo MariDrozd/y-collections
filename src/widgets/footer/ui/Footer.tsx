@@ -1,13 +1,12 @@
 import { Link } from 'react-router';
 import styles from './Footer.module.scss';
-import {
-  companyName,
-  figmaIcon,
-  telegramIcon,
-  youTubeIcon,
-  tikTokIcon,
-  gitHubIcon,
-} from '@/shared/images';
+import { companyName } from '@/shared/ui/brand';
+import { FigmaIcon } from '@/shared/ui/icons';
+import { TelegramIcon } from '@/shared/ui/icons';
+import { YoutubeIcon } from '@/shared/ui/icons';
+import { TiktokIcon } from '@/shared/ui/icons';
+import { GithubIcon } from '@/shared/ui/icons';
+import { SvgIcon } from '@/shared/ui/svg-icon';
 import { brandInformation } from '../config/brand-info';
 
 export const Footer = () => {
@@ -17,7 +16,7 @@ export const Footer = () => {
         <img src={companyName} alt="YeaHub" />
       </div>
 
-      <div className={styles.description}>
+      <div>
         <div className={styles.slogan}>{brandInformation.slogan}</div>
         <div className={styles.info}>{brandInformation.description}</div>
       </div>
@@ -33,19 +32,19 @@ export const Footer = () => {
         <div className={styles.contacts}>{brandInformation.contactInfo}</div>
         <div className={styles.links}>
           <a href="">
-            <img src={figmaIcon} alt="Figma" />
+            <SvgIcon Svg={FigmaIcon} className={styles.socialIcon} />
           </a>
           <a href="">
-            <img src={telegramIcon} alt="Telegram" />
+            <SvgIcon Svg={TelegramIcon} className={styles.socialIcon} />
           </a>
           <a href="">
-            <img src={youTubeIcon} alt="YouTube" />
+            <SvgIcon Svg={YoutubeIcon} className={styles.socialIcon} />
           </a>
           <a href="">
-            <img src={tikTokIcon} alt="TikTok" />
+            <SvgIcon Svg={TiktokIcon} className={styles.socialIcon} />
           </a>
           <a href="">
-            <img src={gitHubIcon} alt="GitHub" />
+            <SvgIcon Svg={GithubIcon} className={styles.socialIcon} />
           </a>
         </div>
       </div>

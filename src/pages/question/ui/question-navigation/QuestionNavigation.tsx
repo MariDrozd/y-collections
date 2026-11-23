@@ -1,7 +1,7 @@
 import { useCollectionQuestionIds } from '@/entities/question';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import ArrowIcon from '@/shared/images/icons/accordeon.svg?react';
+import {ArrowDownIcon} from '@/shared/ui/icons';
 import styles from './QuestionNavigation.module.scss';
 
 export const QuestionNavigation = () => {
@@ -47,7 +47,7 @@ export const QuestionNavigation = () => {
         disabled={isError || previousId === undefined}
         onClick={() => handleNavigate(previousId)}
       >
-        <SvgIcon Svg={ArrowIcon} className={styles.previousArrow} />
+        <SvgIcon Svg={ArrowDownIcon} className={styles.previousArrow} />
         Предыдущий
       </button>
 
@@ -58,7 +58,7 @@ export const QuestionNavigation = () => {
         onClick={() => handleNavigate(nextId)}
       >
         Следующий
-        <SvgIcon Svg={ArrowIcon} className={styles.nextArrow} />
+        <SvgIcon Svg={ArrowDownIcon} className={styles.nextArrow} />
       </button>
     </nav>
   );

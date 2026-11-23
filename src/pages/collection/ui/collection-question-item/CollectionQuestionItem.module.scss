@@ -42,7 +42,8 @@
   width: 24px;
   height: 24px;
   margin-inline-start: auto;
-	transform: rotate(180deg);
+  color: var(--color-accent-purple);
+
 }
 
 .summaryOpen {
@@ -58,7 +59,7 @@
 }
 
 .accordeonOpen {
-  transform: none;
+  transform: rotate(180deg);
 }
 
 .content {
@@ -168,11 +169,11 @@
     color: var(--color-accent-purple);
     font-weight: 600;
     text-decoration: none;
-		margin-top: 4px;
-		ine-height: 1.1;
+    margin-top: 4px;
+    line-height: 1.1;
   }
 
-	&:hover {
-		text-decoration: underline;
-	}
+  &:hover {
+    text-decoration: underline;
+  }
 }

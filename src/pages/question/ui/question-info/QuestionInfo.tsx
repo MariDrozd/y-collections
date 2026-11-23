@@ -71,12 +71,12 @@ export const QuestionInfo = ({
             </div>
           )}
 
-          <p className={styles.author}>
+          {question.createdBy && <p className={styles.author}>
             Автор:{' '}
             <span className={styles.authorName}>
               {question.createdBy.username}
             </span>
-          </p>
+          </p>}
         </div>
       </div>
     </aside>
