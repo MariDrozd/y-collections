@@ -5,6 +5,6 @@ import type { CollectionQuestionsParams } from './types';
 export const useCollectionQuestions = ({collectionId, specializationId, page = 1}: CollectionQuestionsParams) =>
   useQuery({
     queryKey: ['questions', 'collection', collectionId, specializationId, page],
-    queryFn: () => getCollectionQuestions({collectionId, specializationId, page}),
+    queryFn: ({signal}) => getCollectionQuestions({collectionId, specializationId, page}, signal),
     enabled: Number.isSafeInteger(collectionId) && collectionId > 0,
   });

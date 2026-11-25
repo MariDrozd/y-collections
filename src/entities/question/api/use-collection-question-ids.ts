@@ -8,6 +8,6 @@ export const useCollectionQuestionIds = ({
 }: CollectionQuestionIdsParams) =>
   useQuery({
     queryKey: ['questions', 'collection-ids', collectionId, specializationId],
-    queryFn: () => getCollectionQuestionIds({ collectionId, specializationId }),
+    queryFn: ({signal}) => getCollectionQuestionIds({ collectionId, specializationId }, signal),
     enabled: Number.isSafeInteger(collectionId) && collectionId > 0,
   });

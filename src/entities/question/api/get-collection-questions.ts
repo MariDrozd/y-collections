@@ -1,24 +1,25 @@
-import type { CollectionQuestionsParams, CollectionQuestionsResponse } from './types';
+import { request } from '@/shared/api';
+import type {
+  CollectionQuestionsParams,
+  CollectionQuestionsResponse,
+} from './types';
+import { API_BASE_URL } from '@/shared/config';
 
-export const getCollectionQuestions = async (
-  {collectionId, specializationId, page = 1} : CollectionQuestionsParams
+export const getCollectionQuestions = (
+  { collectionId, specializationId, page = 1 }: CollectionQuestionsParams,
+  signal?: AbortSignal,
 ): Promise<CollectionQuestionsResponse> => {
-  const url = new URL('https://api.yeatwork.ru/questions/public-questions');
+  const url = new URL(`${API_BASE_URL}/questions/public-questions`);
   url.searchParams.set('collection', String(collectionId));
   url.searchParams.set('page', String(page));
 
   if (
     specializationId !== undefined &&
     Number.isSafeInteger(specializationId) &&
-    specializationId > 0) {
+    specializationId > 0
+  ) {
     url.searchParams.set('specializationId', String(specializationId));
   }
 
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`Error while fetching questions (${response.status})`);
-  }
-
-  return response.json();
+  return request<CollectionQuestionsResponse>(url, { signal });
 };

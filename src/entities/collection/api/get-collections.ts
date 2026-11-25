@@ -1,9 +1,12 @@
+import { request } from '@/shared/api';
 import type { CollectionsResponse, GetCollectionsParams } from './types';
+import { API_BASE_URL } from '@/shared/config';
 
-export const getCollections = async (
+export const getCollections = (
   params: GetCollectionsParams = {},
+  signal?: AbortSignal,
 ): Promise<CollectionsResponse> => {
-  const url = new URL('https://api.yeatwork.ru/collections/public');
+  const url = new URL(`${API_BASE_URL}/collections/public`);
 
   Object.entries(params).forEach(([key, value]) => {
     if (value === undefined) return;
@@ -19,13 +22,5 @@ export const getCollections = async (
     url.searchParams.set(key, String(value));
   });
 
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`Error while fetching collections (${response.status})`);
-  }
-
-  const data = await response.json();
-
-  return data;
+  return request<CollectionsResponse>(url, {signal});
 };

@@ -1,13 +1,13 @@
+import { request } from "@/shared/api";
 import type { QuestionDto } from "./types";
+import { API_BASE_URL } from '@/shared/config';
 
-export const getQuestionById = async (id: number): Promise<QuestionDto> => {
-	const url = `https://api.yeatwork.ru/questions/public-questions/${id}`;
 
-	const response = await fetch(url);
+export const getQuestionById = (
+	id: number,
+	signal?: AbortSignal,
+): Promise<QuestionDto> => {
+	const url = `${API_BASE_URL}/questions/public-questions/${id}`;
 
-  if (!response.ok) {
-    throw new Error(`Error while fetching question by id (${response.status})`);
-  }
-
-  return response.json();
+  return request<QuestionDto>(url, {signal});
 }

@@ -1,14 +1,12 @@
-import type { CollectionListItemDto } from "./types";
+import { request } from '@/shared/api';
+import type { CollectionListItemDto } from './types';
+import { API_BASE_URL } from '@/shared/config';
 
-
-export const getCollectionById = async (id: number): Promise<CollectionListItemDto> => {
-	const response = await fetch(`https://api.yeatwork.ru/collections/${id}/public`);
-
-	if (!response.ok) {
-    throw new Error(`Error while fetching collection (${response.status})`);
-  }
-
-  const data = await response.json();
-
-  return data;
-}
+export const getCollectionById = (
+  id: number,
+  signal: AbortSignal
+): Promise<CollectionListItemDto> => {
+  return request<CollectionListItemDto>(
+    `${API_BASE_URL}/collections/${id}/public`, {signal}
+  );
+};

@@ -18,7 +18,7 @@ export const QuestionInfo = ({
   return (
     <aside className={clsx(styles.info, isOpen && styles.infoOpen)}>
       <CloseButton
-        label="Закрыть инфомацию о вопросе"
+        label="Закрыть информацию о вопросе"
         className={styles.closeButton}
         onClick={onClose}
       />
@@ -71,12 +71,14 @@ export const QuestionInfo = ({
             </div>
           )}
 
-          {question.createdBy && <p className={styles.author}>
-            Автор:{' '}
-            <span className={styles.authorName}>
-              {question.createdBy.username}
-            </span>
-          </p>}
+          {question.createdBy && (
+            <p className={styles.author}>
+              Автор:{' '}
+              <span className={styles.authorName}>
+                {question.createdBy.username}
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </aside>
