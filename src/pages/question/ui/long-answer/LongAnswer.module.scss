@@ -24,7 +24,9 @@
 }
 
 .longAnswerContent {
-  max-height: 500px;
+  --collapsed-height: 500px;
+
+  max-height: var(--collapsed-height);
   overflow: hidden;
 }
 
@@ -86,10 +88,7 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-
-  path {
-    stroke: var(--color-accent-purple);
-  }
+  color: var(--color-accent-purple);
 }
 
 .expandArrowExpanded {

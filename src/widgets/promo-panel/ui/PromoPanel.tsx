@@ -1,11 +1,12 @@
+import { Link } from 'react-router';
 import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
 import styles from './PromoPanel.module.scss';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import type { ComponentType, SVGProps } from 'react';
 import avatar from './foto.jpg';
 import { TelegramIcon } from '@/shared/ui/icons';
-import {YoutubeIcon} from '@/shared/ui/icons';
-import {ProfileIcon} from '@/shared/ui/icons';
+import { YoutubeIcon } from '@/shared/ui/icons';
+import { ProfileIcon } from '@/shared/ui/icons';
 
 const name: string = 'Руслан Кунец';
 
@@ -19,19 +20,19 @@ type ProfileLink = {
 const links: ProfileLink[] = [
   {
     label: 'Telegram',
-    href: '#',
+    href: '/coming-soon',
     icon: TelegramIcon,
     iconClassName: styles.purplePath,
   },
   {
     label: 'YouTube',
-    href: '#',
+    href: '/coming-soon',
     icon: YoutubeIcon,
     iconClassName: styles.purplePath,
   },
   {
     label: 'Профиль',
-    href: '#',
+    href: '/coming-soon',
     icon: ProfileIcon,
   },
 ];
@@ -61,9 +62,9 @@ export const PromoPanel = () => {
       <ul className={styles.socialLinks}>
         {links.map(({ label, href, icon, iconClassName }) => (
           <li key={label}>
-            <a href={href} aria-label={label}>
+            <Link to={href} aria-label={label}>
               <SvgIcon Svg={icon} className={iconClassName} />
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

@@ -31,21 +31,21 @@ export const Footer = () => {
 
         <div className={styles.contacts}>{brandInformation.contactInfo}</div>
         <div className={styles.links}>
-          <a href="">
+          <Link to="/coming-soon">
             <SvgIcon Svg={FigmaIcon} className={styles.socialIcon} />
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/coming-soon">
             <SvgIcon Svg={TelegramIcon} className={styles.socialIcon} />
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/coming-soon">
             <SvgIcon Svg={YoutubeIcon} className={styles.socialIcon} />
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/coming-soon">
             <SvgIcon Svg={TiktokIcon} className={styles.socialIcon} />
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/coming-soon">
             <SvgIcon Svg={GithubIcon} className={styles.socialIcon} />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

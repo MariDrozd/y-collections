@@ -1,4 +1,4 @@
-import { useParams } from 'react-router';
+import { useParams, useSearchParams } from 'react-router';
 import { useCollectionById } from '@/entities/collection';
 import { useCollectionQuestions } from '@/entities/question';
 import { CollectionQuestionItem } from './collection-question-item/CollectionQuestionItem';
@@ -15,9 +15,18 @@ export const CollectionPage = () => {
   const { collectionId } = useParams();
   const id = Number(collectionId);
   const isValidId = Number.isSafeInteger(id) && id > 0;
-  const [specializationId, setSpecializationId] = useState<number>();
-  const [questionsPage, setQuestionsPage] = useState<number>(1);
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageFromUrl = Number(searchParams.get('page'));
+  const questionsPage =
+    Number.isSafeInteger(pageFromUrl) && pageFromUrl > 0 ? pageFromUrl : 1;
+
+  const specializationFromUrl = Number(searchParams.get('specializationId'));
+
+  const specializationId =
+    Number.isSafeInteger(specializationFromUrl) && specializationFromUrl > 0
+      ? specializationFromUrl
+      : undefined;
 
   const { data: collection, isPending, isError } = useCollectionById(id);
   const questionsQuery = useCollectionQuestions({
@@ -27,9 +36,29 @@ export const CollectionPage = () => {
   });
 
   const handleSpecializationChange = (nextId: number | undefined) => {
-    setSpecializationId(nextId);
-    setQuestionsPage(1);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+
+      if (nextId === undefined) {
+        next.delete('specializationId');
+      } else {
+        next.set('specializationId', String(nextId));
+      }
+
+      next.set('page', '1');
+
+      return next;
+    });
   };
+
+  const handlePageChange = (nextPage: number) => {
+  setSearchParams((prev) => {
+    const next = new URLSearchParams(prev);
+    next.set('page', String(nextPage));
+
+    return next;
+  });
+};
 
   const questionsResponse = questionsQuery.data;
   const totalQuestionsPages = questionsResponse
@@ -88,7 +117,7 @@ export const CollectionPage = () => {
               <Pagination
                 page={questionsPage}
                 totalPages={totalQuestionsPages}
-                onPageChange={setQuestionsPage}
+                onPageChange={handlePageChange}
               />
             </div>
           )}
