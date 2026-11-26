@@ -11,6 +11,7 @@ import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
 import { OpenPanelButton } from '@/shared/ui/open-panel-button';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import { FilterIcon } from '@/shared/ui/icons';
+import { useDebounce } from '@/shared/lib/use-debounce';
 
 export const CollectionsPage = () => {
   const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
@@ -21,6 +22,7 @@ export const CollectionsPage = () => {
     Number.isSafeInteger(pageFromUrl) && pageFromUrl >= 1 ? pageFromUrl : 1;
 
   const search = searchParams.get('titleOrDescriptionSearch') ?? '';
+  const debouncedSearch = useDebounce(search, 400);
 
   const accessFromUrl = searchParams.get('isFree');
 
@@ -112,7 +114,7 @@ export const CollectionsPage = () => {
     limit: 10,
     isFree,
     specializations: selectedIds,
-    titleOrDescriptionSearch: search || undefined,
+    titleOrDescriptionSearch: debouncedSearch || undefined,
   });
 
   const handlePageChange = (nextPage: number) => {
