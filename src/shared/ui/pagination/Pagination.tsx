@@ -1,19 +1,21 @@
 import clsx from 'clsx';
 import styles from './Pagination.module.scss';
 import { getPaginationItems } from './get-pagination-items';
-import {ArrowNextIcon} from '@/shared/ui/icons';
+import { ArrowNextIcon } from '@/shared/ui/icons';
 import { SvgIcon } from '../svg-icon';
 
 type PaginationProps = {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  disabled?: boolean;
 };
 
 export const Pagination = ({
   page,
   totalPages,
   onPageChange,
+  disabled = false
 }: PaginationProps) => {
   if (page > totalPages && page > 1) {
     return (
@@ -21,6 +23,7 @@ export const Pagination = ({
         type="button"
         onClick={() => onPageChange(1)}
         className={styles.returnButton}
+        disabled={disabled}
       >
         На первую страницу
       </button>
@@ -41,6 +44,7 @@ export const Pagination = ({
           type="button"
           onClick={() => onPageChange(item)}
           className={clsx(styles.page, item === page && styles.current)}
+          disabled={disabled}
         >
           {item}
         </button>
@@ -55,7 +59,7 @@ export const Pagination = ({
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
-        disabled={page <= 1}
+        disabled={disabled || page <= 1}
         className={styles.arrow}
       >
         <SvgIcon Svg={ArrowNextIcon} className={styles.arrowBack} size={20} />
@@ -64,7 +68,7 @@ export const Pagination = ({
       <button
         type="button"
         onClick={() => onPageChange(page + 1)}
-        disabled={page >= totalPages}
+        disabled={disabled || page >= totalPages}
         className={styles.arrow}
       >
         <SvgIcon Svg={ArrowNextIcon} size={20} />

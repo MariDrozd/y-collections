@@ -22,7 +22,7 @@ export const CollectionsPage = () => {
     Number.isSafeInteger(pageFromUrl) && pageFromUrl >= 1 ? pageFromUrl : 1;
 
   const search = searchParams.get('titleOrDescriptionSearch') ?? '';
-  const debouncedSearch = useDebounce(search, 400);
+  const debouncedSearch = useDebounce(search, 600);
 
   const accessFromUrl = searchParams.get('isFree');
 
@@ -98,7 +98,10 @@ export const CollectionsPage = () => {
 
           return nextParams;
         },
-        { replace: true },
+        {
+          replace: true,
+          preventScrollReset: true,
+        },
       );
     },
     [setSearchParams],
@@ -107,6 +110,7 @@ export const CollectionsPage = () => {
   const {
     isPending,
     isError,
+    isPlaceholderData,
     data: collectionsData,
     error,
   } = useCollections({
@@ -114,7 +118,7 @@ export const CollectionsPage = () => {
     limit: 10,
     isFree,
     specializations: selectedIds,
-    titleOrDescriptionSearch: debouncedSearch || undefined,
+    titleOrDescriptionSearch: debouncedSearch.trim() || undefined,
   });
 
   const handlePageChange = (nextPage: number) => {
@@ -142,13 +146,14 @@ export const CollectionsPage = () => {
             icon={<SvgIcon Svg={FilterIcon} className={styles.filterIcon} />}
           />
         </div>
-
-        <CollectionsList
-          data={collectionsData}
-          isPending={isPending}
-          isError={isError}
-          error={error}
-        />
+        <div className={isPlaceholderData ? styles.listUpdating : undefined}>
+          <CollectionsList
+            data={collectionsData}
+            isPending={isPending}
+            isError={isError}
+            error={error}
+          />
+        </div>
 
         {!isPending && !isError && collectionsData && (
           <div className={styles.pagination}>
@@ -156,6 +161,7 @@ export const CollectionsPage = () => {
               page={page}
               totalPages={totalPages}
               onPageChange={handlePageChange}
+              disabled={isPlaceholderData}
             />
           </div>
         )}
