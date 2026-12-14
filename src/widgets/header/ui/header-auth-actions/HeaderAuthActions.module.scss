@@ -7,7 +7,7 @@
   align-items: center;
   gap: 26px;
 
-  @media screen and (max-width: 768px) {
+  @media (max-width: 768px) {
     position: absolute;
     right: 0;
     top: 120%;
@@ -59,7 +59,7 @@
   font-size: 18px;
 }
 
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
   .registration,
   .login {
     color: var(--color-text-primary);
@@ -78,7 +78,7 @@
 .dropdown {
   display: none;
 
-  @media screen and (max-width: 768px) {
+  @media (max-width: 768px) {
     display: inline-flex;
     min-height: 24px;
     align-items: center;

@@ -18,17 +18,30 @@
 }
 
 .navigation {
-	display: flex;
-	align-items: center;
-	gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .logo {
   display: inline-flex;
   flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
 }
 
-.logo img {
+.companyName {
   display: block;
+  width: 99px;
+  height: 32px;
+  color: var(--color-text-primary);
+
+  @media (max-width: 480px) {
+    display: none;
+  }
 }
 
+.logoMark {
+  display: block;
+  flex-shrink: 0;
+}

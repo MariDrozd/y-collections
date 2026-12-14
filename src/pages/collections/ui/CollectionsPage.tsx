@@ -146,7 +146,12 @@ export const CollectionsPage = () => {
             icon={<SvgIcon Svg={FilterIcon} className={styles.filterIcon} />}
           />
         </div>
-        <div className={isPlaceholderData ? styles.listUpdating : undefined}>
+        <div
+          className={clsx(
+            styles.list,
+            isPlaceholderData && styles.listUpdating,
+          )}
+        >
           <CollectionsList
             data={collectionsData}
             isPending={isPending}

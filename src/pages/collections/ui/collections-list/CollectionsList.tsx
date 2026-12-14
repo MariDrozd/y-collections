@@ -36,7 +36,7 @@ export const CollectionsList = ({
 		<ul className={styles.list}>
         {data.data.map((collection) => {
           return (
-            <li key={collection.id}>
+            <li key={collection.id} className={styles.listItem}>
               <CollectionCard collection={collection} />
             </li>
           );

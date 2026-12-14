@@ -15,7 +15,7 @@ export const Pagination = ({
   page,
   totalPages,
   onPageChange,
-  disabled = false
+  disabled = false,
 }: PaginationProps) => {
   if (page > totalPages && page > 1) {
     return (

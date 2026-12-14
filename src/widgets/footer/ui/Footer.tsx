@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import styles from './Footer.module.scss';
-import { companyName } from '@/shared/ui/brand';
+import { CompanyName } from '@/shared/ui/brand';
 import { FigmaIcon } from '@/shared/ui/icons';
 import { TelegramIcon } from '@/shared/ui/icons';
 import { YoutubeIcon } from '@/shared/ui/icons';
@@ -13,7 +13,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.logo}>
-        <img src={companyName} alt="YeaHub" />
+        <CompanyName className={styles.companyName}/>
       </div>
 
       <div>

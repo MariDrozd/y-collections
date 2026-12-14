@@ -38,7 +38,7 @@
   border-radius: 24px;
   background-color: var(--color-bg-surface);
 
-  @media screen and (max-width: 768px) {
+  @media (max-width: 768px) {
     display: none;
     position: fixed;
     top: var(--header-height);
@@ -70,13 +70,17 @@
 .filterClose {
   display: none;
 
-  @media screen and (max-width: 768px) {
+  @media (max-width: 768px) {
     display: block;
   }
 }
 
 .filterClose {
   align-self: flex-end;
+}
+
+.list {
+  width: 100%;
 }
 
 .listUpdating {

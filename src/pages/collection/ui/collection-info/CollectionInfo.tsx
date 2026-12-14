@@ -71,7 +71,7 @@ export const CollectionInfo = ({
                 className={styles.companyLogo}
                 fallback={<></>}
               />
-              <span>{company.title}</span>
+              <span className={styles.companyTitle}>{company.title}</span>
             </div>
           </div>
         )}

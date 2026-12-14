@@ -95,6 +95,8 @@
 }
 
 .company {
+  max-width: 100%;
+  min-width: 0;
   gap: 6px;
   padding: 5px 6px;
   line-height: 1.2;
@@ -107,6 +109,13 @@
   height: 30px;
   border-radius: 6px;
   object-fit: cover;
+}
+
+.companyTitle {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .tags {
@@ -147,11 +156,11 @@
 
   a {
     color: var(--color-text-link);
-		text-decoration: none;
+    text-decoration: none;
 
-		&:hover {
-			text-decoration: underline;
-		}
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 

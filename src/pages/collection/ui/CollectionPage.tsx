@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useParams, useSearchParams } from 'react-router';
 import { useCollectionById } from '@/entities/collection';
 import { useCollectionQuestions } from '@/entities/question';
@@ -52,13 +53,13 @@ export const CollectionPage = () => {
   };
 
   const handlePageChange = (nextPage: number) => {
-  setSearchParams((prev) => {
-    const next = new URLSearchParams(prev);
-    next.set('page', String(nextPage));
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set('page', String(nextPage));
 
-    return next;
-  });
-};
+      return next;
+    });
+  };
 
   const questionsResponse = questionsQuery.data;
   const totalQuestionsPages = questionsResponse
@@ -102,7 +103,12 @@ export const CollectionPage = () => {
           {questionsQuery.isError && <p>Не удалось загрузить вопросы.</p>}
 
           {questionsQuery.data && (
-            <ul className={styles.questionsList}>
+            <ul
+              className={clsx(
+                styles.questionsList,
+                questionsQuery.isPlaceholderData && styles.questionsUpdating,
+              )}
+            >
               {questionsQuery.data.data.map((question) => (
                 <CollectionQuestionItem
                   key={question.id}
@@ -112,12 +118,13 @@ export const CollectionPage = () => {
               ))}
             </ul>
           )}
-          {totalQuestionsPages > 1 && (
+          {questionsQuery.isSuccess && (
             <div className={styles.questionsPagination}>
               <Pagination
                 page={questionsPage}
                 totalPages={totalQuestionsPages}
                 onPageChange={handlePageChange}
+                disabled={questionsQuery.isPlaceholderData}
               />
             </div>
           )}
