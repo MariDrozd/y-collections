@@ -1,6 +1,6 @@
 import { SafeAnswer, useQuestion } from '@/entities/question';
 import { IntroWrapper } from '@/shared/ui/intro-wrapper';
-import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
+import { VerticalColumns } from '@/shared/ui/vertical-columns';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { SvgIcon } from '@/shared/ui/svg-icon';

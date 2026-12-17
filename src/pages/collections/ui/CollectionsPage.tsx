@@ -7,7 +7,7 @@ import { CollectionsFilters } from './collections-filters/CollectionsFilters';
 import { CollectionsList } from './collections-list/CollectionsList';
 import clsx from 'clsx';
 import { CloseButton } from '@/shared/ui/close-button';
-import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
+import { VerticalColumns } from '@/shared/ui/vertical-columns';
 import { OpenPanelButton } from '@/shared/ui/open-panel-button';
 import { SvgIcon } from '@/shared/ui/svg-icon';
 import { FilterIcon } from '@/shared/ui/icons';
@@ -101,6 +101,7 @@ export const CollectionsPage = () => {
         {
           replace: true,
           preventScrollReset: true,
+          flushSync: true,
         },
       );
     },

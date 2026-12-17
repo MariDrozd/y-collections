@@ -21,77 +21,71 @@ export const CollectionQuestionItem = ({
   const [isQuestionOpen, setIsQuestionOpen] = useState<boolean>(false);
 
   return (
-    <>
-      <li>
-        <details
-          open={isQuestionOpen}
-          onToggle={(event) => setIsQuestionOpen(event.currentTarget.open)}
+    <li>
+      <details
+        open={isQuestionOpen}
+        onToggle={(event) => setIsQuestionOpen(event.currentTarget.open)}
+      >
+        <summary
+          className={clsx(styles.summary, isQuestionOpen && styles.summaryOpen)}
         >
-          <summary
+          <SvgIcon Svg={DotIcon} className={styles.dot} />
+          <span>{question.title}</span>
+          <SvgIcon
+            Svg={ArrowDownIcon}
             className={clsx(
-              styles.summary,
-              isQuestionOpen && styles.summaryOpen,
+              styles.accordeon,
+              isQuestionOpen && styles.accordeonOpen,
             )}
-          >
-            <SvgIcon Svg={DotIcon} className={styles.dot} />
-            <span>{question.title}</span>
-            <SvgIcon
-              Svg={ArrowDownIcon}
-              className={clsx(
-                styles.accordeon,
-                isQuestionOpen && styles.accordeonOpen,
+          />
+        </summary>
+
+        <div className={styles.content}>
+          <div className={styles.stats}>
+            <span className={styles.stat}>
+              Рейтинг: <span className={styles.statValue}>{question.rate}</span>
+            </span>
+
+            <span className={styles.stat}>
+              Сложность:{' '}
+              <span className={styles.statValue}>{question.complexity}</span>
+            </span>
+
+            <div className={styles.desktopActions}>
+              <button
+                className={styles.actionsButton}
+                type="button"
+                aria-label="Действия с вопросом"
+                onClick={() => setIsActionsOpen((open) => !open)}
+              >
+                <SvgIcon Svg={DetailsIcon} />
+              </button>
+
+              {isActionsOpen && (
+                <Link className={styles.desktopMoreLink} to={questionUrl}>
+                  Подробнее...
+                </Link>
               )}
-            />
-          </summary>
-
-          <div className={styles.content}>
-            <div className={styles.stats}>
-              <span className={styles.stat}>
-                Рейтинг:{' '}
-                <span className={styles.statValue}>{question.rate}</span>
-              </span>
-
-              <span className={styles.stat}>
-                Сложность:{' '}
-                <span className={styles.statValue}>{question.complexity}</span>
-              </span>
-
-              <div className={styles.desktopActions}>
-                <button
-                  className={styles.actionsButton}
-                  type="button"
-                  aria-label="Действия с вопросом"
-                  onClick={() => setIsActionsOpen((open) => !open)}
-                >
-                  <SvgIcon Svg={DetailsIcon} />
-                </button>
-
-                {isActionsOpen && (
-                  <Link className={styles.desktopMoreLink} to={questionUrl}>
-                    Подробнее...
-                  </Link>
-                )}
-              </div>
             </div>
-
-            {question.imageSrc && (
-              <img
-                className={styles.questionImage}
-                src={question.imageSrc}
-                alt="Иллюстрация к вопросу"
-              />
-            )}
-
-            <div className={styles.answer}>
-              <SafeAnswer html={question.shortAnswer} />
-            </div>
-
-            <Link className={styles.mobileMoreLink} to={questionUrl}>
-              Подробнее <span aria-hidden="true">→</span>
-            </Link>
           </div>
-        </details>
-      </li>
-    </>
+
+          {question.imageSrc && (
+            <img
+              className={styles.questionImage}
+              src={question.imageSrc}
+              alt="Иллюстрация к вопросу"
+            />
+          )}
+
+          <div className={styles.answer}>
+            <SafeAnswer html={question.shortAnswer} />
+          </div>
+
+          <Link className={styles.mobileMoreLink} to={questionUrl}>
+            Подробнее <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </details>
+    </li>
   );
 };

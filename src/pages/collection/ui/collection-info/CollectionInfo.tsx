@@ -1,11 +1,12 @@
 import clsx from 'clsx';
 import { CloseButton } from '@/shared/ui/close-button';
-import {ImageWithFallback} from '@/shared/ui/image-with-fallback'
+import { ImageWithFallback } from '@/shared/ui/image-with-fallback';
 import styles from './CollectionInfo.module.scss';
 import type { CollectionListItemDto } from '@/entities/collection';
 import { SpecializationsSelect } from '@/entities/specialization';
-import {TelegramIcon} from '@/shared/ui/icons';
+import { TelegramIcon } from '@/shared/ui/icons';
 import { SvgIcon } from '@/shared/ui/svg-icon';
+import { Link } from 'react-router';
 
 type CollectionInfoProps = {
   collection: CollectionListItemDto;
@@ -99,9 +100,9 @@ export const CollectionInfo = ({
         )}
 
         <div className={styles.promo}>
-          <SvgIcon Svg={TelegramIcon}  className={styles.tgIcon}/>
+          <SvgIcon Svg={TelegramIcon} className={styles.tgIcon} />
           <p>
-            Подпишись на наш канал в <a href='#'>Telegram</a>
+            Подпишись на наш канал в <Link to="/coming-soon">Telegram</Link>
           </p>
         </div>
       </div>

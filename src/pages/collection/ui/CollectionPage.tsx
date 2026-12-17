@@ -8,7 +8,7 @@ import { CollectionHeader } from './collection-header/CollectionHeader';
 import { useState } from 'react';
 import { CollectionInfo } from './collection-info/CollectionInfo';
 import { Pagination } from '@/shared/ui/pagination';
-import { VerticalColumns } from '@/shared/ui/vertiсal-columns';
+import { VerticalColumns } from '@/shared/ui/vertical-columns';
 
 import { PromoPanel } from '@/widgets/promo-panel';
 
