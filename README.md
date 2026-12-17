@@ -1,78 +1,101 @@
-# React + TypeScript + Vite
+# YeaHub — коллекции
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Приложение для просмотра коллекций вопросов и подготовки к техническим собеседованиям. Интерфейс реализован по макету YeaHub.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Просмотр коллекций с пагинацией.
+- Поиск коллекций по названию и описанию с debounce.
+- Фильтрация по специализациям и доступу.
+- Просмотр коллекции и её вопросов с фильтром по специализации.
+- Просмотр краткого и развёрнутого ответа на вопрос.
+- Переключение между вопросами выбранной коллекции.
+- Адаптивная вёрстка с боковыми панелями на небольших экранах.
+- Обработка загрузки, ошибок и пустых результатов.
+- Запасной экран при ошибках рендера маршрутов.
 
-## React Compiler
+Поиск, фильтры и пагинация сохраняются в URL. При загрузке нового списка предыдущие результаты остаются видимыми до получения ответа.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Стек
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- React 19 и React Compiler
+- TypeScript
+- Vite
+- React Router
+- TanStack Query
+- SCSS Modules
+- DOMPurify
+- ESLint, Steiger, Husky
 
-## Expanding the ESLint configuration
+## Запуск
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Установить зависимости:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Запустить сервер разработки:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Адрес приложения появится в терминале.
+
+## Проверки и сборка
+
+```bash
+npm run lint
+npm run lint:fsd
+npm run build
+```
+
+Команда `build` выполняет проверку TypeScript и создаёт сборку в `dist`.
+
+Предварительный просмотр сборки:
+
+```bash
+npm run preview
+```
+
+## Структура
+
+Проект организован по принципам Feature-Sliced Design:
+
+- `app` — инициализация, роутер, провайдеры и глобальные стили.
+- `pages` — страницы приложения.
+- `widgets` — шапка, подвал и промопанель.
+- `entities` — коллекции, вопросы, специализации и работа с их данными.
+- `shared` — общие UI-компоненты, HTTP-функция, настройки и утилиты.
+
+Публичные экспорты модулей оформлены через `index.ts`. Структура проверяется Steiger.
+
+## Маршруты
+
+| Адрес                        | Содержимое                        |
+| ---------------------------- | --------------------------------- |
+| `/collections`               | Список коллекций                  |
+| `/collections/:collectionId` | Коллекция и список её вопросов    |
+| `/questions/:questionId`     | Отдельный вопрос                  |
+| `/coming-soon`               | Заглушка нереализованных разделов |
+
+Для неизвестных адресов предусмотрена страница «Не найдено».
+
+## API
+
+Данные загружаются из публичного API:
+
+https://api.yeatwork.ru
+
+Базовый адрес хранится в `src/shared/config`. Общая функция выполнения запросов находится в `src/shared/api`.
+
+## Принятые упрощения и ограничения
+
+- Авторизация и дополнительные разделы не реализованы. Соответствующие ссылки ведут на `/coming-soon`.
+- Социальные ссылки в подвале и промопанели ведут на `/coming-soon`.
+- Кнопка «Назад» на странице вопроса использует историю браузера.
+- Для навигации между вопросами ID загружаются последовательно со всех страниц выбранной коллекции с учётом специализации.
+- HTML ответов очищается через DOMPurify; встроенные стили из API удаляются. Markdown и смешанный HTML/Markdown отдельно не преобразуются.
+- Ошибки HTTP отображаются общими сообщениями без отдельных экранов для разных статусов.
+- Типы ответов API описаны в TypeScript; проверка структуры данных во время выполнения не добавлена.
